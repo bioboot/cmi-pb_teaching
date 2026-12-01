@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://bioboot.github.io/cmi-pb_teaching/timeline/test.html</loc>
-    <lastmod>2023-10-20T05:42:27.519Z</lastmod>
+    <lastmod>2026-11-30T21:33:21.238Z</lastmod>
   </url>
   <url>
     <loc>https://bioboot.github.io/cmi-pb_teaching/index.html</loc>
-    <lastmod>2023-10-20T18:35:59.489Z</lastmod>
+    <lastmod>2026-11-30T21:33:21.215Z</lastmod>
   </url>
   <url>
     <loc>https://bioboot.github.io/cmi-pb_teaching/background/intro_to_pertussis.html</loc>
@@ -14,10 +14,14 @@
   </url>
   <url>
     <loc>https://bioboot.github.io/cmi-pb_teaching/introduction/intro_to_cmi-pb.html</loc>
-    <lastmod>2023-12-05T07:35:59.349Z</lastmod>
+    <lastmod>2026-12-01T00:18:05.272Z</lastmod>
   </url>
   <url>
     <loc>https://bioboot.github.io/cmi-pb_teaching/about.html</loc>
     <lastmod>2023-10-20T05:48:28.427Z</lastmod>
+  </url>
+  <url>
+    <loc>https://bioboot.github.io/cmi-pb_teaching/introduction/update_intro.html</loc>
+    <lastmod>2026-11-30T23:45:29.632Z</lastmod>
   </url>
 </urlset>

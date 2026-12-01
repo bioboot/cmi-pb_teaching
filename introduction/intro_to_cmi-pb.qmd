@@ -1,6 +1,8 @@
 ---
 title: "Pertussis and the CMI-PB project"
 subtitle: "Educational material for the CMI-PB project"
+date: 2019-11-09
+date-modified: 2026-11-30
 author:
   - name: Barry J. Grant
     orcid: 0000-0002-2215-4196
@@ -9,11 +11,6 @@ author:
       - ref: ucsd      
   - name: Pramod Shinde
     email: pshinde@lji.org
-    corresponding: false
-    affiliations:
-      - ref: lji
-  - name: Ferran Soldevila
-    email: fsoldevila@lji.org
     corresponding: false
     affiliations:
       - ref: lji
@@ -53,7 +50,7 @@ library(tidyverse)
 
 Pertussis (more commonly known as **whooping cough**) is a highly contagious respiratory disease caused by the bacterium *Bordetella pertussis* (@fig-pretussis). People of all ages can be infected leading to violent coughing fits followed by a characteristic high-pitched "whoop" like intake of breath. Children have the highest risk for severe complications and death. Recent estimates from the WHO indicate that ~16 million cases and 200,000 infant deaths are due to pertussis annually [@black2010].
 
-![*Bordetella pertussis* attacks cells lining the airways. The rope-like structures shown are cilia, that typically sweep away inhaled dirt and foreign objects. In a pertussis infection, the bacteria use adhesive proteins to stick whilst releasing toxins that damage cells, trigger inflammation and increase mucus production leading to uncontrollable violent coughing.](images/pretussis_in_lungs.png "Bordetella pertussis produces a number of adhesins and toxins, which are important in pathogenesis. Following inhalation, *B. pertussis* adheres to ciliated epithelium in the trachea and bronchi and release these extracellular toxins. "){#fig-pretussis}
+![*Bordetella pertussis* attacks cells lining the airways. The rope-like structures shown are cilia, that typically sweep away inhaled dirt and foreign objects. In a pertussis infection, the bacteria use adhesive proteins to stick whilst releasing toxins that damage cells, trigger inflammation and increase mucus production leading to uncontrollable violent coughing.](images/pretussis_in_lungs2.png "Bordetella pertussis produces a number of adhesins and toxins, which are important in pathogenesis. Following inhalation, *B. pertussis* adheres to ciliated epithelium in the trachea and bronchi and release these extracellular toxins. "){#fig-pretussis}
 
 
 > **Optional:** Link to a [video of a child with pertussis](https://www.youtube.com/watch?v=S3oZrMGDMMw) (Note that some viewers may find this upsetting).
@@ -62,7 +59,7 @@ Pertussis (more commonly known as **whooping cough**) is a highly contagious res
 
 ## 1. Investigating pertussis cases by year
 
-The United States *Centers for Disease Control and Prevention* (CDC) has been compiling reported pertussis case numbers since 1922 in their *National Notifiable Diseases Surveillance System* (NNDSS). We can view this data on the CDC website here: https://www.cdc.gov/pertussis/surv-reporting/cases-by-year.html
+The United States *Centers for Disease Control and Prevention* (CDC) has been compiling reported pertussis case numbers since 1922 in their [*National Notifiable Diseases Surveillance System* (NNDSS)](https://www.cdc.gov/nndss/about/index.html). A CSV format archival file of this data is [available here](https://bioboot.github.io/bimm143_F26/class-material/pertussis.csv). You can view and obtain the latest version of this data on the NNDSS portion of the CDC website.
 
 
 ```{r cdcdata, echo=FALSE}
@@ -103,13 +100,17 @@ cdc <- data.frame(
 )
 ```
 
+
+
+
 `r question_start()`
-- **Q1.**  With the help of the R "addin" package [**datapasta**](https://milesmcbain.github.io/datapasta/) assign the CDC pertussis case number data to a data frame called `cdc` and use **ggplot** to make a plot of cases numbers over time.
+- **Q1.**  Using either the archival file ([pertussis.csv](https://bioboot.github.io/bimm143_F26/class-material/pertussis.csv))or the most recent data on the NNDSS assign the CDC pertussis case number data to a data frame called `cdc` and use **ggplot** to make a plot of cases numbers over time.
 
 ::: {.callout-tip collapse="true"} 
 ### Hint
 
 To help "scrape" this data from the CDC website you can install the [**datapasta package**](https://milesmcbain.github.io/datapasta/), which will appear under the RStudio "**Addins**" menu button and allow you to web-scrape by copying tables of data from any website or PDF and then in RStudio selecting *"Paste as data.frame"* from the RStudio "**Addins**" menu. 
+
 
 
 ```{r dunnmycdcplot, eval=FALSE}
@@ -120,22 +121,26 @@ ggplot(cdc) +
   labs(___)
 ```
 
+:::
 
-
-```{r cdcplot, echo=FALSE}
+```{r cdcplot, echo=FALSE, message=FALSE, warning=FALSE}
 library(ggplot2)
+library(readr)
+
+cdc <- read_csv("https://bioboot.github.io/bimm143_F26/class-material/pertussis.csv")
+#head(cdc)
 
 base <- ggplot(cdc) +
   aes(Year, Cases) +
   geom_point() +
   geom_line() +
-  labs(title="Pertussis Cases by Year (1922-2019)", y="Number of cases") +
+  labs(title="Pertussis Cases by Year (1922-2025)", y="Number of cases") +
   scale_y_continuous(labels = scales::label_comma()) 
 
 print(base)
 ```
 
-:::
+
 
 `r question_end()`
 
@@ -147,7 +152,7 @@ print(base)
 Two types of pertussis vaccines have been developed: **whole-cell pertussis (wP)** and **acellular pertussis (aP)**. The first vaccines were composed of ‘whole cell’ (wP) inactivated bacteria. The latter aP vaccines use purified antigens of the bacteria (the most important pertussis components for our immune system, see @fig-vacine). These aP vaccines were developed to have less side effects than the older wP vaccines and are now the only form administered in the United States.  
 
 
-![Whole-cell pertussis vaccines are inactivated bacteria with many antigens, including endotoxins, which trigger broad immunity. The acellular vaccines use only a few antigens, including a weakened pertussis toxin, to limit side effects.](images/vacine.png "Whole-cell pertussis vaccines are inactivated bacteria with many antigens, including endotoxins, which trigger broad immunity. The acellular vaccines use only a few antigens, including a weakened pertussis toxin, to limit side effects."){#fig-vacine width="300"}
+![Whole-cell pertussis vaccines are inactivated bacteria with many antigens, including endotoxins, which trigger broad immunity. The acellular vaccines use only a few antigens, including a weakened pertussis toxin, to limit side effects.](images/vacine2.png "Whole-cell pertussis vaccines are inactivated bacteria with many antigens, including endotoxins, which trigger broad immunity. The acellular vaccines use only a few antigens, including a weakened pertussis toxin, to limit side effects."){#fig-vacine width="300"}
 
 
 > *Side-note*: Currently in United States aP vaccines are administered to infants in combination with those for **d**iphtheria (D) and **t**etanus (T) in the so-called **DTaP vaccine** combination.  A distinct **Tdap** formulation, with reduced doses of diphtheria and pertussis, is administered as a boost for preteens, teens, and adults.
@@ -161,7 +166,7 @@ Let's return to our CDC data plot and examine what happened after the switch to 
 
 
 `r question_start()`
-- **Q2.** Using the ggplot `geom_vline()` function add lines to your previous plot for the 1946 introduction of the wP vaccine and the 1996 switch to aP vaccine (see example in the hint below). What do you notice?  
+- **Q2.** Using the ggplot `geom_vline()` function add lines to your previous plot for the 1948 introduction of the wP vaccine (DTP) and the 1992 switch to aP vaccine (DTaP), along with the roll-out of "booster shots" in 2005 (Tdap). See example in the hint below. What do you notice?  
 
 
 ::: {.callout-tip collapse="true"} 
@@ -169,19 +174,28 @@ Let's return to our CDC data plot and examine what happened after the switch to 
 
 Your plot should look something like the one below where we take our plot from Q1  and minimally add two `geom_vline(xintercept=___)` function calls. Here I also add optional text labels with `geom_text()` to help annotate the lines.
 
-```{r echo=FALSE}
-base + geom_vline(xintercept=1946, col="blue", linetype = 2) +
-  geom_vline(xintercept=c(1996), col="red", linetype = 2) +
-  geom_text(mapping = aes(x = 1946,
-                          y = max(cdc),
-                          label = "wP",
+```{r echo=FALSE, warning=FALSE}
+base + geom_vline(xintercept=1948, col="blue", linetype = 2) +
+  geom_vline(xintercept=c(1992), col="red", linetype = 2) +
+  geom_vline(xintercept=c(2005), col="darkgreen", linetype = 2) +
+  geom_vline(xintercept=c(2020), col="gray", linetype = 2) +
+  
+  geom_text(mapping = aes(x = 1948,
+                          y = max(cdc$Cases),
+                          label = "wP (1948)",
                           hjust = -0.1,
                           vjust = 0), color="blue", size=3.4  ) +
-   geom_text(mapping = aes(x = 1996,
-                          y = max(cdc),
-                          label = "aP",
+   geom_text(mapping = aes(x = 1992,
+                          y = max(cdc$Cases),
+                          label = "aP (1992)",
                           hjust = -0.1,
-                          vjust = 0), color="red", size=3.4 ) 
+                          vjust = 0), color="red", size=3.4 ) +
+     geom_text(mapping = aes(x = 2005,
+                          y = max(cdc$Cases),
+                          label = "ap (2005)",
+                          hjust = -0.1,
+                          vjust = 0), color="darkgreen", size=3.4 ) 
+
 ```
 
 :::
@@ -217,7 +231,7 @@ It is clear from the CDC data that pertussis cases are once again increasing. Fo
 
 **Why is this vaccine-preventable disease on the upswing?** To answer this question we need to investigate the mechanisms underlying waning protection against pertussis. This requires evaluation of pertussis-specific immune responses over time in wP and aP vaccinated individuals. 
 
-The new and ongoing [**CMI-PB project**](https://www.cmi-pb.org/) aims to provide the scientific community with this very information. In particular, CMI-PB tracks and makes freely available long-term humoral and cellular immune response data for a large number of individuals who received either DTwP or DTaP combination vaccines in infancy followed by Tdap booster vaccinations. This includes complete API access to longitudinal RNA-Seq, AB Titer, Olink, and live cell assay results directly from their website: https://www.cmi-pb.org/ 
+The new [**CMI-PB project**](https://www.cmi-pb.org/) aims to provide the scientific community with this very information. In particular, CMI-PB tracks and makes freely available long-term humoral and cellular immune response data for a large number of individuals who received either DTwP or DTaP combination vaccines in infancy followed by Tdap booster vaccinations. This includes complete API access to longitudinal RNA-Seq, AB Titer, Olink, and live cell assay results directly from their website: https://www.cmi-pb.org/ 
 
 > **Key-point**: For the CMI-PB project a booster shot is a proxy for what happens when you get infected.	
 
@@ -273,7 +287,7 @@ head(subject, 3)
 
 For these types of questions we can use our old friend the **table()** function, which will *tabulate* the number of unique entries for us:  
 
-```{r}
+```{r, eval=FALSE}
 table(subject$infancy_vac)
 ```
 :::
@@ -294,7 +308,7 @@ table(subject$___, subject$___) )
 ```
 
 ```{r echo=FALSE}
-knitr::kable( table(subject$biological_sex, subject$race) )
+knitr::kable( table(subject$race, subject$biological_sex) )
 ```
 :::
 
@@ -473,7 +487,7 @@ abdata <- inner_join(___, meta)
 dim(abdata)
 ```
 
-```{r echo=FALSE}
+```{r echo=FALSE, message=FALSE}
 abdata <- inner_join(titer, meta)
 dim(abdata)
 ```
@@ -636,10 +650,10 @@ PT levels clearly rise over time and far exceed those of OVA. They also appear t
 Lets finish this section by looking at the 2021 dataset IgG PT antigen levels time-course:
 
 ```{r}
-abdata.21 <- abdata %>% filter(dataset == "2021_dataset")
-
-abdata.21 %>% 
-  filter(isotype == "IgG",  antigen == "PT") %>%
+abdata |> 
+  filter(dataset == "2021_dataset") |> 
+  filter(isotype == "IgG") |>
+  filter(antigen == "PT") |>
   ggplot() +
     aes(x=planned_day_relative_to_boost,
         y=MFI_normalised,
@@ -685,7 +699,7 @@ rna <- read_json(url, simplifyVector = TRUE)
 To facilitate further analysis we need to "join" the `rna` expression data with our metadata `meta`, which is itself a join of sample and specimen data. This will allow us to look at this genes TPM expression values over aP/wP status and at different visits (i.e. times):
 
 
-```{r}
+```{r, message=FALSE}
 #meta <- inner_join(specimen, subject)
 ssrna <- inner_join(rna, meta)
 ```
@@ -708,10 +722,22 @@ ggplot(ssrna) +
 ```
 
 
-- **Q20.**: What do you notice about the expression of this gene (i.e. when is it at it's maximum level)?
 
-- **Q21.** Does this pattern in time match the trend of antibody titer data? If not, why not? 
+- **Q20.**: Change your last plot to use x axis of `planned_day_relative_to_boost` and filter to include only days less than 100. What do you notice about the expression of this gene (i.e. when is it at it's maximum level)?
 
+- **Q21.** Does this pattern in time match the trend of antibody titer data? If not, why not? What peaks first gene expression or antibody levels?
+
+
+```{r echo=FALSE}
+ssrna |>
+  filter(planned_day_relative_to_boost < 100) |>
+ggplot() +
+  aes(planned_day_relative_to_boost, tpm, group=subject_id, col=infancy_vac) +
+  geom_point() +
+  geom_line(alpha=1) +
+  geom_vline(xintercept=14, linetype="dashed") +
+  geom_vline(xintercept=7, linetype="dashed") 
+```
 ::: {.callout-tip collapse="true"} 
 ### Hint
 
@@ -721,41 +747,20 @@ Have a look back at your plots for Q15 (antigen levels) and compare to your expr
 
 `r question_end()`
 
-We can dig deeper and color and/or facet by `infancy_vac` status:
-
-```{r}
-
-ggplot(ssrna) +
-  aes(tpm, col=infancy_vac) +
-  geom_boxplot() +
-  facet_wrap(vars(visit))
-```
-
-There is however no obvious wP vs. aP differences here even if we focus in on a particular visit:
-
-```{r}
-
-ssrna %>%  
-  filter(visit==4) %>% 
-  ggplot() +
-    aes(tpm, col=infancy_vac) + geom_density() + 
-    geom_rug() 
-```
- 
-
 
 
 # 6. Working with larger datasets [OPTIONAL] 
 
-As API based RNA-Seq querys can quickly become large requests, CMI-PB makes CSV files available for download. We will take their "2020 longitudinal RNA-Seq data" file (named `2020LD_rnaseq.csv`) from here:
-https://www.cmi-pb.org/downloads/cmipb_challenge_datasets/1st_cmipb_challenge/04272022/
+As API based RNA-Seq querys can quickly become large requests, CMI-PB makes CSV files available for download. We will take their "2023 longitudinal RNA-Seq data" file (named `2023LD_pbmc_gene_expression.tsv`) from here:
+< https://www.cmi-pb.org/downloads/cmipb_challenge_datasets/current/3rd_challenge/post_challenge_data_release/2023LD_pbmc_gene_expression.tsv >
 
-> **Note:** This file is over 321MB so the download may take some time over slow internet connections. 
+
+> **Note:** This file is over 650MB so the download may take some time over slow internet connections. 
 
 
 ```{r}
 # Change for your downloaded file path
-rnaseq <- read.csv("~/Downloads/2020LD_rnaseq.csv")
+rnaseq <- read.delim("~/Downloads/2023LD_pbmc_gene_expression.tsv")
 
 head(rnaseq,3)
 ```
@@ -808,7 +813,10 @@ head(rna_wide[,1:7], 3)
 
 ### Filtering
 
-As usual we have lots of zero count genes that can be removed (i.e. filtered out) before further analysis. Generally we will want to remove genes which are expressed at low levels or show only small changes in expression. 
+As usual we have some zero count genes that can be removed (i.e. filtered out) before further analysis. Generally we will want to remove genes which are expressed at low levels or show only small changes in expression. 
+
+What genes would you like to investigate in this dataset? How would you go about this analysis?
+
 
 ## Key remaining questions
 
@@ -821,7 +829,7 @@ Once you have got this far we can begin to investigate the relationship between 
 > - What about decades after their first immunization? Do you know? 
 
  
-These are all ares of active research. What is clear is that there are immune responses not captured in antibody titers. We are trying to capture the ‘systems level’ response to antigen encounters (here: vaccination). Something must be different in aP vs. wP primed individuals. That is why CMI-PB make all their data available for the wider community to explore and contribute new analysis methods. We invite you to join us in addressing these important open questions!
+These are all areas of active research. What is clear is that there are immune responses not captured in antibody titers alone. We are trying to capture the "systems level" response to antigen encounters (here: vaccination). Something must be different in aP vs. wP primed individuals. That is why CMI-PB make all their data available for the wider community to explore and contribute new analysis methods. We invite you to join us in addressing these important open questions!
 
 
 ## About this document
