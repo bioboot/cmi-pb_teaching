@@ -152,7 +152,7 @@ print(base)
 Two types of pertussis vaccines have been developed: **whole-cell pertussis (wP)** and **acellular pertussis (aP)**. The first vaccines were composed of ‘whole cell’ (wP) inactivated bacteria. The latter aP vaccines use purified antigens of the bacteria (the most important pertussis components for our immune system, see @fig-vacine). These aP vaccines were developed to have less side effects than the older wP vaccines and are now the only form administered in the United States.  
 
 
-![Whole-cell pertussis vaccines are inactivated bacteria with many antigens, including endotoxins, which trigger broad immunity. The acellular vaccines use only a few antigens, including a weakened pertussis toxin, to limit side effects.](images/vacine2.png "Whole-cell pertussis vaccines are inactivated bacteria with many antigens, including endotoxins, which trigger broad immunity. The acellular vaccines use only a few antigens, including a weakened pertussis toxin, to limit side effects."){#fig-vacine width="300"}
+![Whole-cell pertussis vaccines are inactivated bacteria with many antigens, including endotoxins, which trigger broad immunity. The acellular vaccines use only a few antigens, including a weakened pertussis toxin, to limit side effects.](images/vacine2.png "Whole-cell pertussis vaccines are inactivated bacteria with many antigens, including endotoxins, which trigger broad immunity. The acellular vaccines use only a few antigens, including a weakened pertussis toxin, to limit side effects."){#fig-vacine}
 
 
 > *Side-note*: Currently in United States aP vaccines are administered to infants in combination with those for **d**iphtheria (D) and **t**etanus (T) in the so-called **DTaP vaccine** combination.  A distinct **Tdap** formulation, with reduced doses of diphtheria and pertussis, is administered as a boost for preteens, teens, and adults.
@@ -363,21 +363,21 @@ Next we can use **dplyr**'s `filter()` function to limit ourselves to a particul
 ```{r}
 library(dplyr)
 
-ap <- subject %>% filter(infancy_vac == "aP")
+ap <- subject |> filter(infancy_vac == "aP")
 
 round( summary( time_length( ap$age, "years" ) ) )
 ```
 
 ```{r eval=FALSE}
 # wP
-wp <- subject %>% ___(___ == "wP")
+wp <- subject |> ___(___ == "wP")
 round( summary( time_length( wp$age, "years" ) ) )
 
 ```
 
 ```{r echo=FALSE}
 # wP
-wp <- subject %>% filter(infancy_vac == "wP")
+wp <- subject |> filter(infancy_vac == "wP")
 round( summary( time_length( wp$age, "years" ) ) )
 ```
 :::
@@ -448,7 +448,7 @@ titer <- read_json("https://www.cmi-pb.org/api/___", simplifyVector = TRUE)
 To know whether a given `specimen_id` comes from an aP or wP individual we need to link (a.k.a. "join" or merge) our `specimen` and `subject` data frames. The excellent **dplyr** package (that we have used previously) has a family of `join()` functions that can help us with this common task: 
 
 `r question_start()`
-- **Q9.** Complete the code to join `specimen` and `subject` tables to make a new merged data frame containing all specimen records along with their associated subject details: 
+- **Q10.** Complete the code to join `specimen` and `subject` tables to make a new merged data frame containing all specimen records along with their associated subject details: 
 
 ```{r eval=FALSE}
 meta <- ____join(___, subject)
@@ -480,7 +480,7 @@ For a nice description of different join types see: https://www.garrickadenbuie.
 
 :::
 
-- **Q10.** Now using the same procedure join `meta` with `titer` data so we can further analyze this data in terms of time of visit aP/wP, male/female etc.
+- **Q11.** Now using the same procedure join `meta` with `titer` data so we can further analyze this data in terms of time of visit aP/wP, male/female etc.
 
 ```{r eval=FALSE}
 abdata <- inner_join(___, meta)
@@ -492,26 +492,19 @@ abdata <- inner_join(titer, meta)
 dim(abdata)
 ```
 
-- **Q11.** How many specimens (i.e. entries in `abdata`) do we have for each `isotype`? 
+- **Q12.** How many specimens (i.e. entries in `abdata`) do we have for each `isotype`? 
 
 ::: {.callout-tip collapse="true"} 
 ### Hint
 
 We can use our old friend the `table()` function on the `isotype` column to answer this question: 
 
-```{r}
+```{r, eval=FALSE}
 table(abdata$isotype)
 ```
 :::
 
-- **Q12.** What are the different `$dataset` values in `abdata` and what do you notice about the number of rows for the most "recent" dataset? 
 
-::: {.callout-tip collapse="true"} 
-### Hint
-
-You can again use `table()` this time on the the `dataset` column to help answer this question.
-
-:::
 
 `r question_end()`
 
@@ -521,7 +514,7 @@ You can again use `table()` this time on the the `dataset` column to help answer
 Now using our joined/merged/linked `abdata` dataset `filter()` for IgG `isotype`.  
 
 ```{r}
-igg <- abdata %>% filter(isotype == "IgG")
+igg <- abdata |> filter(isotype == "IgG")
 head(igg)
 ```
 
@@ -572,7 +565,7 @@ ggplot(igg) +
 Another version of this plot adding `infancy_vac` to the faceting:
 
 ```{r}
-igg %>% filter(visit != 8) %>%
+igg |>
 ggplot() +
   aes(MFI_normalised, antigen, col=infancy_vac ) +
   geom_boxplot(show.legend = FALSE) + 
@@ -585,50 +578,31 @@ ggplot() +
 
 
 `r question_start()`
-- **Q15.** Filter to pull out only two specific antigens for analysis and create a boxplot for each. You can chose any you like. Below I picked a "control" antigen (**"OVA"**, that is not in our vaccines) and a clear antigen of interest (**"PT"**, Pertussis Toxin, one of the key virulence factors produced by the bacterium *B. pertussis*).  
+- **Q15.** Filter to pull out only two specific antigens for analysis and create a boxplot for each. You can chose any you like. Below I picked a "control" antigen (**"OVA"**, that is not in our vaccines) and a clear antigen of interest (**"FIM2/3"**, one of the key virulence factors produced by the bacterium *B. pertussis*).  
 
 
 ```{r eval=FALSE}
-filter(igg, antigen=="OVA") %>%
+igg |>
+  filter(antigen %in% c("FIM2/3", "OVA")) |>
+  filter(visit %in% c(1:8)) |>
   ggplot() +
-  aes(MFI____, col=infancy_vac) +
+    aes(x=____, 
+        y=antigen,
+        col=___) +
   geom_boxplot(show.legend = ___) +
-  facet_wrap(vars(visit)) +
+  facet_wrap(vars(visit), nrow=2) +
   theme_bw()
 ```
 
 
 ```{r echo=FALSE}
-filter(igg, antigen=="OVA") %>%
+filter(igg, antigen %in% c("FIM2/3", "OVA")) |>
+  filter(visit %in% c(1:8)) |>
   ggplot() +
-  aes(MFI_normalised, col=infancy_vac) +
+  aes(MFI_normalised, antigen, col=infancy_vac) +
   geom_boxplot(show.legend = FALSE) +
-  facet_wrap(vars(visit)) +
-  labs(title="OVA antigen levels per visit (aP red, wP teal)") +
-  theme_bw() +
-  theme(axis.text.y=element_blank(),
-        axis.ticks.y=element_blank()) 
-
-```
-  
-and the same for `antigen=="FIM2/3"` 
-
-```{r eval=FALSE}
-filter(igg, antigen==___) %>%
-  ggplot() +
-  aes(MFI_normalised, col=infancy_vac) +
-  geom_boxplot(show.legend = ___) +
-  facet_wrap(vars(visit)) +
-  theme_bw()
-```
-
-```{r echo=FALSE}
-filter(igg, antigen=="PT") %>% 
-  ggplot() +
-  aes(MFI_normalised, col=infancy_vac) +
-  geom_boxplot(show.legend = FALSE) +
-  facet_wrap(vars(visit)) +
-  labs(title="PT antigen levels per visit (aP red, wP teal)") +
+  facet_wrap(vars(visit), nrow=2) +
+  labs(title="OVA and FIM2/3 antigen levels per visit (aP red, wP teal)") +
   theme_bw() +
   theme(axis.text.y=element_blank(),
         axis.ticks.y=element_blank()) 
@@ -636,12 +610,13 @@ filter(igg, antigen=="PT") %>%
 ```
   
 
-- **Q16.** What do you notice about these two antigens time courses and the PT data in particular?
+
+- **Q16.** What do you notice about these two antigens time courses? What other antigens follow this trend of FIM2/3 and why?
 
 ::: {.callout-tip collapse="true"} 
 ### Hint
 
-PT levels clearly rise over time and far exceed those of OVA. They also appear to peak at visit 5 and then decline. This trend appears similar for wP and aP subjects.
+Some antigen levels clearly rise over time and far exceed those of OVA. They also appear to peak at visit 5 and then decline. This trend appears similar for wP and aP subjects.
 :::
 
 - **Q17.** Do you see any clear difference in aP vs. wP responses? 
@@ -667,11 +642,6 @@ abdata |>
        subtitle = "Dashed lines indicate day 0 (pre-boost) and 14 (apparent peak levels)")
 
 ```
-
-`r question_start()`
-- **Q18.** Does this trend look similar for the 2020 dataset?  
-`r question_end()`
-
 
 
 
@@ -705,7 +675,7 @@ ssrna <- inner_join(rna, meta)
 ```
 
 `r question_start()`
-- **Q19.** Make a plot of the time course of gene expression for IGHG1 gene (i.e. a plot of `visit` vs. `tpm`).
+- **Q18.** Make a plot of the time course of gene expression for IGHG1 gene (i.e. a plot of `visit` vs. `tpm`).
 
 ```{r eval=FALSE}
 ggplot(ssrna) +
@@ -723,9 +693,9 @@ ggplot(ssrna) +
 
 
 
-- **Q20.**: Change your last plot to use x axis of `planned_day_relative_to_boost` and filter to include only days less than 100. What do you notice about the expression of this gene (i.e. when is it at it's maximum level)?
+- **Q19.**: Change your last plot to use x axis of `planned_day_relative_to_boost` and filter to include only days less than 100. What do you notice about the expression of this gene (i.e. when is it at it's maximum level)?
 
-- **Q21.** Does this pattern in time match the trend of antibody titer data? If not, why not? What peaks first gene expression or antibody levels?
+- **Q20.** Does this pattern in time match the trend of antibody titer data? If not, why not? What peaks first gene expression or antibody levels?
 
 
 ```{r echo=FALSE}
@@ -736,7 +706,9 @@ ggplot() +
   geom_point() +
   geom_line(alpha=1) +
   geom_vline(xintercept=14, linetype="dashed") +
-  geom_vline(xintercept=7, linetype="dashed") 
+  geom_vline(xintercept=7, linetype="dashed") +
+  theme(legend.position = "none") 
+
 ```
 ::: {.callout-tip collapse="true"} 
 ### Hint
@@ -798,8 +770,8 @@ All looks good at this stage so let's convert to wider format with the `pivot_wi
 ```{r wideformat}
 library(tidyr)
 
-rna_wide <- rnaseq %>% 
-  select(versioned_ensembl_gene_id, specimen_id, tpm) %>%
+rna_wide <- rnaseq |> 
+  select(versioned_ensembl_gene_id, specimen_id, tpm) |>
   pivot_wider(names_from = specimen_id, values_from=tpm)
 
 dim(rna_wide)
