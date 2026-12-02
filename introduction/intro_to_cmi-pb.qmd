@@ -2,7 +2,7 @@
 title: "Pertussis and the CMI-PB project"
 subtitle: "Educational material for the CMI-PB project"
 date: 2019-11-09
-date-modified: 2026-11-30
+date-modified: 2026-12-02
 author:
   - name: Barry J. Grant
     orcid: 0000-0002-2215-4196
