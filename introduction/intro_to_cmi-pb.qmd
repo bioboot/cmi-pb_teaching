@@ -104,19 +104,19 @@ cdc <- data.frame(
 
 
 `r question_start()`
-- **Q1.**  Using either the archival file ([pertussis.csv](https://bioboot.github.io/bimm143_F26/class-material/pertussis.csv))or the most recent data on the NNDSS assign the CDC pertussis case number data to a data frame called `cdc` and use **ggplot** to make a plot of cases numbers over time.
+- **Q1.**  Using either the archival file ([pertussis.csv](https://bioboot.github.io/bimm143_F26/class-material/pertussis.csv)) or the most recent data on the NNDSS assign the CDC pertussis case number data to a data frame called `cdc` and use **ggplot** to make a plot of cases numbers over time. To this plot add a line for the introduction of the first pertussis vaccine in 1946. You can use the `geom_vline()` function to add this line. See example below.
 
 ::: {.callout-tip collapse="true"} 
 ### Hint
 
 To help "scrape" this data from the CDC website you can install the [**datapasta package**](https://milesmcbain.github.io/datapasta/), which will appear under the RStudio "**Addins**" menu button and allow you to web-scrape by copying tables of data from any website or PDF and then in RStudio selecting *"Paste as data.frame"* from the RStudio "**Addins**" menu. 
 
+If you would like your y-axis labels to have commas in the numbers (e.g. 10,000 instead of 10000 or 1e+05) you can use the `scale_y_continuous(labels = scales::label_comma())` function.
 
 
 ```{r dunnmycdcplot, eval=FALSE}
 ggplot(cdc) +
   aes(___, ___) +
-  geom_point() +
   geom____() +
   labs(___)
 ```
@@ -134,6 +134,7 @@ base <- ggplot(cdc) +
   aes(Year, Cases) +
   geom_point() +
   geom_line() +
+  geom_vline(xintercept=1946, col="blue", linetype = 2) +
   labs(title="Pertussis Cases by Year (1922-2025)", y="Number of cases") +
   scale_y_continuous(labels = scales::label_comma()) 
 
@@ -166,7 +167,7 @@ Let's return to our CDC data plot and examine what happened after the switch to 
 
 
 `r question_start()`
-- **Q2.** Using the ggplot `geom_vline()` function add lines to your previous plot for the 1948 introduction of the wP vaccine (DTP) and the 1992 switch to aP vaccine (DTaP), along with the roll-out of "booster shots" in 2005 (Tdap). See example in the hint below. What do you notice?  
+- **Q2.** Using the ggplot `geom_vline()` function add lines to your previous plot for the 1992 switch to the aP vaccine (DTaP), along with the roll-out of "booster shots" in 2005 (Tdap). You can also add a line for your birthday or any other notable event that you think might be relevant. See example in the hint below. What do you notice about case numbers around these events?  
 
 
 ::: {.callout-tip collapse="true"} 
@@ -175,14 +176,14 @@ Let's return to our CDC data plot and examine what happened after the switch to 
 Your plot should look something like the one below where we take our plot from Q1  and minimally add two `geom_vline(xintercept=___)` function calls. Here I also add optional text labels with `geom_text()` to help annotate the lines.
 
 ```{r echo=FALSE, warning=FALSE}
-base + geom_vline(xintercept=1948, col="blue", linetype = 2) +
+base +
   geom_vline(xintercept=c(1992), col="red", linetype = 2) +
   geom_vline(xintercept=c(2005), col="darkgreen", linetype = 2) +
   geom_vline(xintercept=c(2020), col="gray", linetype = 2) +
   
-  geom_text(mapping = aes(x = 1948,
+  geom_text(mapping = aes(x = 1946,
                           y = max(cdc$Cases),
-                          label = "wP (1948)",
+                          label = "wP (1946)",
                           hjust = -0.1,
                           vjust = 0), color="blue", size=3.4  ) +
    geom_text(mapping = aes(x = 1992,
@@ -201,7 +202,7 @@ base + geom_vline(xintercept=1948, col="blue", linetype = 2) +
 :::
 
 
-- **Q3.** Describe what happened after the introduction of the aP vaccine? Do you have a possible explanation for the observed trend?
+- **Q3.** Describe in your own words what happened after the introduction of the aP vaccine? Do you have a possible explanation for the observed trend? Discuss this with your classmates and/or instructor.
 
 ::: {.callout-tip collapse="true"} 
 ### Hint
@@ -231,7 +232,19 @@ It is clear from the CDC data that pertussis cases are once again increasing. Fo
 
 **Why is this vaccine-preventable disease on the upswing?** To answer this question we need to investigate the mechanisms underlying waning protection against pertussis. This requires evaluation of pertussis-specific immune responses over time in wP and aP vaccinated individuals. 
 
-The new [**CMI-PB project**](https://www.cmi-pb.org/) aims to provide the scientific community with this very information. In particular, CMI-PB tracks and makes freely available long-term humoral and cellular immune response data for a large number of individuals who received either DTwP or DTaP combination vaccines in infancy followed by Tdap booster vaccinations. This includes complete API access to longitudinal RNA-Seq, AB Titer, Olink, and live cell assay results directly from their website: https://www.cmi-pb.org/ 
+The [**CMI-PB project**](https://www.cmi-pb.org/) aims to provide the scientific community with this very information. In particular, CMI-PB tracks and makes freely available long-term humoral and cellular immune response data for a large number of individuals who received either DTwP or DTaP combination vaccines in infancy followed by Tdap booster vaccinations (@fig-cmi-pb-setup). 
+
+![CMI-PB data includes longitudinal results for plasma antibody measurements, peripheral blood mononuclear cell (PBMC) cell frequencies, PBMC gene expression, plasma cytokine concentrations, T cell activation, and T cell polarization](images/cmi-pb_setup_aP-wP.png){#fig-cmi-pb-setup}
+
+\
+
+These samples are collected from the same individuals over multiple time-points both before and after they receive a booster Tdap shot (@fig-cmi-timeline). 
+
+![The CMI-PB project colects longitudinal data on the same individuals who were either wP or aP vacicinated as infants](images/cmi-pb_samples-timeline.png){#fig-cmi-timeline} 
+
+\
+
+The CMI-PB project has made all of this data freely available to the scientific community via a web accessible API from their website: <https://www.cmi-pb.org/> 
 
 > **Key-point**: For the CMI-PB project a booster shot is a proxy for what happens when you get infected.	
 
@@ -483,7 +496,7 @@ For a nice description of different join types see: https://www.garrickadenbuie.
 - **Q11.** Now using the same procedure join `meta` with `titer` data so we can further analyze this data in terms of time of visit aP/wP, male/female etc.
 
 ```{r eval=FALSE}
-abdata <- inner_join(___, meta)
+abdata <- ____join(___, meta)
 dim(abdata)
 ```
 
@@ -524,6 +537,20 @@ head(igg)
 ```{r eval=FALSE}
 ggplot(igg) +
   aes(___, antigen) +
+  geom____()
+```
+
+```{r echo=FALSE, warning=FALSE}
+ggplot(igg) +
+  aes(MFI_normalised, antigen) +
+  geom_boxplot()
+```
+
+- **Q14.** What antigens show differences in the level of IgG antibody titers recognizing them over time? Why these and not others? To help address this question you can modify your simple boxplot code above to facet by `visit` (i.e. a proxy for the time of sample collection) and limit the x-axis to 0-75 MFI units.
+
+```{r eval=FALSE}
+ggplot(igg) +
+  aes(___, antigen) +
   geom____() + 
     xlim(0,75) +
   facet_wrap(vars(visit), nrow=2)
@@ -540,7 +567,6 @@ ggplot(igg) +
 ```
    
 
-- **Q14.** What antigens show differences in the level of IgG antibody titers recognizing them over time? Why these and not others? 
 
 ::: {.callout-tip collapse="true"} 
 ### Hint
@@ -564,7 +590,7 @@ ggplot(igg) +
 
 Another version of this plot adding `infancy_vac` to the faceting:
 
-```{r}
+```{r warning=FALSE}
 igg |>
 ggplot() +
   aes(MFI_normalised, antigen, col=infancy_vac ) +
